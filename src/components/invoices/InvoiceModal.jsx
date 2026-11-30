@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useBilling } from '../../context/useBilling';
 import { 
-  X, 
   Plus, 
   Trash2, 
   User, 
@@ -11,7 +10,8 @@ import {
   Package, 
   CreditCard, 
   Check, 
-  Calculator
+  Calculator,
+  ArrowLeft
 } from 'lucide-react';
 
 export default function InvoiceModal() {
@@ -432,28 +432,51 @@ export default function InvoiceModal() {
   if (!isInvoiceModalOpen) return null;
 
   return (
-    <div className="modal-backdrop" onClick={() => setIsInvoiceModalOpen(false)}>
+    <div style={{ maxWidth: '1240px', margin: '0 auto', width: '100%', padding: '24px 32px 64px' }}>
+      {/* Top Navigation & Breadcrumbs */}
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '22px' }}>
+        <button
+          type="button"
+          onClick={() => setIsInvoiceModalOpen(false)}
+          className="btn-outline"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '8px',
+            padding: '8px 18px',
+            fontSize: '0.86rem',
+            fontWeight: 700,
+            borderRadius: 'var(--radius-full)',
+            backgroundColor: '#ffffff'
+          }}
+        >
+          <ArrowLeft size={16} />
+          <span>Back to Invoices List</span>
+        </button>
+
+        <div style={{ textAlign: 'right' }}>
+          <span style={{ fontSize: '0.74rem', color: 'var(--gold-600)', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.8px' }}>
+            Luxury Billing System • Sections A to G
+          </span>
+          <h2 style={{ fontSize: '1.4rem', fontWeight: 900, color: 'var(--text-primary)' }}>
+            {invoiceToEdit ? `Edit Invoice #${formData.invoiceNumber}` : 'Create New Invoice'}
+          </h2>
+        </div>
+      </div>
+
       <div
-        className="modal-content"
-        onClick={(e) => e.stopPropagation()}
         style={{
-          maxWidth: '1060px',
-          width: '100%',
-          maxHeight: '92vh',
-          display: 'flex',
-          flexDirection: 'column',
           backgroundColor: '#ffffff',
           borderRadius: 'var(--radius-lg)',
-          border: '2px solid var(--border-gold)',
-          boxShadow: 'var(--shadow-lg)',
+          border: '1.5px solid var(--border-gold)',
+          boxShadow: 'var(--shadow-md)',
           overflow: 'hidden'
         }}
       >
-        {/* Modal Header */}
+        {/* Form Header Banner */}
         <div
           style={{
-            flexShrink: 0,
-            padding: '16px 26px',
+            padding: '18px 28px',
             borderBottom: '1.5px solid var(--border-gold)',
             display: 'flex',
             alignItems: 'center',
@@ -464,43 +487,19 @@ export default function InvoiceModal() {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <ReceiptText size={22} color="var(--gold-500)" />
             <div>
-              <h2 style={{ fontSize: '1.2rem', fontWeight: 900, color: 'var(--text-primary)' }}>
-                {invoiceToEdit ? `Edit Invoice #${formData.invoiceNumber}` : 'Create Professional Invoice & Billing'}
-              </h2>
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--text-primary)' }}>
+                {invoiceToEdit ? `Modify Invoice #${formData.invoiceNumber}` : 'New Customer Work Order & Tax Invoice'}
+              </h3>
               <span style={{ fontSize: '0.74rem', color: 'var(--gold-600)', fontWeight: 700 }}>
-                Sections A through G • Automatic Tax Calculation & Inventory Sync
+                Automatic tax calculations, product catalog sync & multi-service billing
               </span>
             </div>
           </div>
-
-          <button
-            onClick={() => setIsInvoiceModalOpen(false)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
-          >
-            <X size={22} />
-          </button>
         </div>
 
-        {/* Modal Form */}
-        <form
-          onSubmit={handleConfirmInvoice}
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            flex: 1,
-            minHeight: 0,
-            overflow: 'hidden'
-          }}
-        >
-          {/* Scrollable Form Content */}
-          <div
-            style={{
-              flex: 1,
-              overflowY: 'auto',
-              padding: '24px 28px 32px',
-              minHeight: 0
-            }}
-          >
+        {/* Invoice Form */}
+        <form onSubmit={handleConfirmInvoice}>
+          <div style={{ padding: '28px 32px' }}>
             {/* SECTION A: INVOICE INFORMATION */}
           <div style={{ marginBottom: '22px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
@@ -761,13 +760,13 @@ export default function InvoiceModal() {
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#fbf9f5', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
-                    <th style={{ padding: '8px 10px', minWidth: '220px' }}>Service Name</th>
-                    <th style={{ padding: '8px 10px', width: '80px' }}>Quantity</th>
-                    <th style={{ padding: '8px 10px', width: '110px' }}>Rate (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '90px' }}>Discount (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '90px' }}>GST (%)</th>
-                    <th style={{ padding: '8px 10px', width: '110px' }}>Amount (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '40px' }}></th>
+                    <th style={{ padding: '10px 12px', minWidth: '280px' }}>Service Name</th>
+                    <th style={{ padding: '10px 12px', width: '85px' }}>Quantity</th>
+                    <th style={{ padding: '10px 12px', width: '115px' }}>Rate (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '95px' }}>Discount (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '90px' }}>GST (%)</th>
+                    <th style={{ padding: '10px 12px', width: '115px' }}>Amount (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '40px' }}></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -775,10 +774,10 @@ export default function InvoiceModal() {
                     <tr key={row.id || index} style={{ borderBottom: '1px solid #f5f3ed' }}>
                       <td style={{ padding: '8px 10px' }}>
                         <select
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.serviceId}
                           onChange={(e) => handleServiceSelect(index, e.target.value)}
-                          style={{ height: '32px', fontSize: '0.8rem', marginBottom: '4px' }}
+                          style={{ height: '38px', padding: '6px 10px', fontSize: '0.85rem', marginBottom: '6px', lineHeight: 'normal' }}
                         >
                           <option value="">-- Choose from Catalog --</option>
                           {services.map((s) => (
@@ -789,53 +788,53 @@ export default function InvoiceModal() {
                         </select>
                         <input
                           type="text"
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.name}
                           onChange={(e) => handleServiceFieldChange(index, 'name', e.target.value)}
                           placeholder="Or type custom service description..."
-                          style={{ height: '30px', fontSize: '0.78rem' }}
+                          style={{ height: '34px', padding: '4px 10px', fontSize: '0.82rem', lineHeight: 'normal' }}
                         />
                       </td>
 
                       <td style={{ padding: '8px 10px' }}>
                         <input
                           type="number"
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.quantity}
                           onChange={(e) => handleServiceFieldChange(index, 'quantity', e.target.value)}
                           min="1"
-                          style={{ height: '32px', fontSize: '0.8rem' }}
+                          style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'center' }}
                         />
                       </td>
 
                       <td style={{ padding: '8px 10px' }}>
                         <input
                           type="number"
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.rate}
                           onChange={(e) => handleServiceFieldChange(index, 'rate', e.target.value)}
                           min="0"
-                          style={{ height: '32px', fontSize: '0.8rem' }}
+                          style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'right' }}
                         />
                       </td>
 
                       <td style={{ padding: '8px 10px' }}>
                         <input
                           type="number"
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.discount}
                           onChange={(e) => handleServiceFieldChange(index, 'discount', e.target.value)}
                           min="0"
-                          style={{ height: '32px', fontSize: '0.8rem' }}
+                          style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'right' }}
                         />
                       </td>
 
                       <td style={{ padding: '8px 10px' }}>
                         <select
-                          className="form-input"
+                          className="form-input table-input"
                           value={row.gst}
                           onChange={(e) => handleServiceFieldChange(index, 'gst', Number(e.target.value))}
-                          style={{ height: '32px', fontSize: '0.8rem' }}
+                          style={{ height: '38px', padding: '6px 6px', fontSize: '0.85rem', textAlign: 'center' }}
                         >
                           <option value={18}>18%</option>
                           <option value={28}>28%</option>
@@ -902,14 +901,14 @@ export default function InvoiceModal() {
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.82rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#fbf9f5', borderBottom: '1px solid var(--border-subtle)', color: 'var(--text-muted)' }}>
-                    <th style={{ padding: '8px 10px', minWidth: '220px' }}>Part Name</th>
-                    <th style={{ padding: '8px 10px', width: '130px' }}>Part Number</th>
-                    <th style={{ padding: '8px 10px', width: '80px' }}>Quantity</th>
-                    <th style={{ padding: '8px 10px', width: '110px' }}>Unit Price (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '90px' }}>Discount (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '90px' }}>GST (%)</th>
-                    <th style={{ padding: '8px 10px', width: '110px' }}>Amount (₹)</th>
-                    <th style={{ padding: '8px 10px', width: '40px' }}></th>
+                    <th style={{ padding: '10px 12px', minWidth: '280px' }}>Product Details</th>
+                    <th style={{ padding: '10px 12px', width: '130px' }}>Part Number</th>
+                    <th style={{ padding: '10px 12px', width: '85px' }}>Quantity</th>
+                    <th style={{ padding: '10px 12px', width: '115px' }}>Unit Price (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '95px' }}>Discount (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '90px' }}>GST (%)</th>
+                    <th style={{ padding: '10px 12px', width: '115px' }}>Amount (₹)</th>
+                    <th style={{ padding: '10px 12px', width: '40px' }}></th>
                   </tr>
                 </thead>
                 <tbody>
@@ -919,10 +918,10 @@ export default function InvoiceModal() {
                       <tr key={row.id || index} style={{ borderBottom: '1px solid #f5f3ed' }}>
                         <td style={{ padding: '8px 10px' }}>
                           <select
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.partId}
                             onChange={(e) => handleSparePartSelect(index, e.target.value)}
-                            style={{ height: '32px', fontSize: '0.8rem', marginBottom: '4px' }}
+                            style={{ height: '38px', padding: '6px 10px', fontSize: '0.85rem', marginBottom: '6px', lineHeight: 'normal' }}
                           >
                             <option value="">-- Select from Inventory Catalog --</option>
                             {spareParts.map((p) => (
@@ -933,11 +932,11 @@ export default function InvoiceModal() {
                           </select>
                           <input
                             type="text"
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.name}
                             onChange={(e) => handleSparePartFieldChange(index, 'name', e.target.value)}
                             placeholder="Part Name"
-                            style={{ height: '30px', fontSize: '0.78rem' }}
+                            style={{ height: '34px', padding: '4px 10px', fontSize: '0.82rem', lineHeight: 'normal' }}
                           />
                           {matchedPart && (
                             <div style={{ fontSize: '0.7rem', color: matchedPart.availableQuantity <= 5 ? '#dc2626' : '#059669', marginTop: '2px', fontWeight: 600 }}>
@@ -949,53 +948,53 @@ export default function InvoiceModal() {
                         <td style={{ padding: '8px 10px' }}>
                           <input
                             type="text"
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.partNumber}
                             onChange={(e) => handleSparePartFieldChange(index, 'partNumber', e.target.value)}
                             placeholder="PN-1234"
-                            style={{ height: '32px', fontSize: '0.8rem' }}
+                            style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem' }}
                           />
                         </td>
 
                         <td style={{ padding: '8px 10px' }}>
                           <input
                             type="number"
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.quantity}
                             onChange={(e) => handleSparePartFieldChange(index, 'quantity', e.target.value)}
                             min="1"
-                            style={{ height: '32px', fontSize: '0.8rem' }}
+                            style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'center' }}
                           />
                         </td>
 
                         <td style={{ padding: '8px 10px' }}>
                           <input
                             type="number"
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.unitPrice}
                             onChange={(e) => handleSparePartFieldChange(index, 'unitPrice', e.target.value)}
                             min="0"
-                            style={{ height: '32px', fontSize: '0.8rem' }}
+                            style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'right' }}
                           />
                         </td>
 
                         <td style={{ padding: '8px 10px' }}>
                           <input
                             type="number"
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.discount}
                             onChange={(e) => handleSparePartFieldChange(index, 'discount', e.target.value)}
                             min="0"
-                            style={{ height: '32px', fontSize: '0.8rem' }}
+                            style={{ height: '38px', padding: '6px 8px', fontSize: '0.85rem', textAlign: 'right' }}
                           />
                         </td>
 
                         <td style={{ padding: '8px 10px' }}>
                           <select
-                            className="form-input"
+                            className="form-input table-input"
                             value={row.gst}
                             onChange={(e) => handleSparePartFieldChange(index, 'gst', Number(e.target.value))}
-                            style={{ height: '32px', fontSize: '0.8rem' }}
+                            style={{ height: '38px', padding: '6px 6px', fontSize: '0.85rem', textAlign: 'center' }}
                           >
                             <option value={18}>18%</option>
                             <option value={28}>28%</option>
@@ -1228,54 +1227,50 @@ export default function InvoiceModal() {
           </div>
         </div>
 
-          {/* Modal Actions (Fixed / Sticky Footer) */}
+          {/* Action Bar at the bottom */}
           <div
             style={{
-              flexShrink: 0,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
               flexWrap: 'wrap',
               gap: '12px',
-              padding: '16px 28px',
-              backgroundColor: '#ffffff',
+              padding: '18px 32px',
+              backgroundColor: '#fdfbf7',
               borderTop: '1.5px solid var(--border-gold)',
-              boxShadow: '0 -4px 16px rgba(0, 0, 0, 0.05)',
-              zIndex: 10
+              boxShadow: '0 -2px 10px rgba(0, 0, 0, 0.03)'
             }}
           >
             <button
               type="button"
               onClick={() => setIsInvoiceModalOpen(false)}
               className="btn-outline"
-              style={{ padding: '9px 22px', fontSize: '0.86rem' }}
+              style={{ padding: '10px 24px', fontSize: '0.88rem' }}
             >
-              Cancel
+              Cancel & Discard
             </button>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <button
-                type="submit"
-                className="btn-primary"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '10px 26px',
-                  fontSize: '0.88rem',
-                  fontWeight: 700,
-                  borderRadius: 'var(--radius-md)',
-                  background: 'var(--gold-shimmer)',
-                  color: '#ffffff',
-                  border: 'none',
-                  boxShadow: 'var(--shadow-gold)',
-                  cursor: 'pointer'
-                }}
-              >
-                <Check size={18} />
-                <span>Save & Generate Invoice</span>
-              </button>
-            </div>
+            <button
+              type="submit"
+              className="btn-primary"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '11px 28px',
+                fontSize: '0.9rem',
+                fontWeight: 700,
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--gold-shimmer)',
+                color: '#ffffff',
+                border: 'none',
+                boxShadow: 'var(--shadow-gold)',
+                cursor: 'pointer'
+              }}
+            >
+              <Check size={18} />
+              <span>Save & Generate Invoice</span>
+            </button>
           </div>
         </form>
       </div>

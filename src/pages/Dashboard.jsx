@@ -200,6 +200,7 @@ export default function Dashboard() {
             onClick={() => {
               setInvoiceToEdit(null);
               setIsInvoiceModalOpen(true);
+              setActiveTab('invoices');
             }}
             className="btn-primary"
             style={{

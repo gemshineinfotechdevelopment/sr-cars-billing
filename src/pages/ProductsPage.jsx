@@ -188,6 +188,185 @@ export default function ProductsPage() {
         </div>
       </div>
 
+      {/* Inline Add / Edit Product Form (NO POPUP) */}
+      {isModalOpen && (
+        <div
+          style={{
+            backgroundColor: '#ffffff',
+            borderRadius: 'var(--radius-lg)',
+            border: '2px solid var(--border-gold)',
+            boxShadow: 'var(--shadow-md)',
+            padding: '24px 28px',
+            marginBottom: '26px'
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '18px',
+              borderBottom: '1.5px solid var(--border-gold)',
+              paddingBottom: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Package size={20} color="var(--gold-500)" />
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                {editingProduct ? 'Edit Product Details' : 'Add New Automotive Product'}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="btn-outline"
+              style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+            >
+              Cancel
+            </button>
+          </div>
+
+          <form onSubmit={handleSaveProduct}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Product ID *
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.id}
+                  onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                  placeholder="PRD-101"
+                  required
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Product Name *
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="e.g. Fully Synthetic Engine Oil 5W-40"
+                  required
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Product Code / SKU
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.partNumber}
+                  onChange={(e) => setFormData({ ...formData, partNumber: e.target.value.toUpperCase() })}
+                  placeholder="e.g. CAS-5W40-4L"
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Brand *
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.brand}
+                  onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
+                  placeholder="e.g. Castrol, Bosch, Mobil 1..."
+                  required
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', marginBottom: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Category
+                </label>
+                <select
+                  className="form-input"
+                  value={formData.category}
+                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                >
+                  <option value="Lubricants & Fluids">Lubricants & Fluids</option>
+                  <option value="Filters">Filters</option>
+                  <option value="Braking System">Braking System</option>
+                  <option value="Ignition & Electrical">Ignition & Electrical</option>
+                  <option value="Suspension & Steering">Suspension & Steering</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="General">General</option>
+                </select>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Selling Price (₹) *
+                </label>
+                <input
+                  type="number"
+                  className="form-input"
+                  value={formData.sellingPrice}
+                  onChange={(e) => setFormData({ ...formData, sellingPrice: e.target.value })}
+                  placeholder="4200"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Available Quantity / Stock *
+                </label>
+                <input
+                  type="number"
+                  className="form-input"
+                  value={formData.availableQuantity}
+                  onChange={(e) => setFormData({ ...formData, availableQuantity: e.target.value })}
+                  placeholder="10"
+                  min="0"
+                  required
+                />
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '22px' }}>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="btn-outline"
+                style={{ padding: '8px 20px', fontSize: '0.85rem' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="btn-primary"
+                style={{
+                  padding: '8px 24px',
+                  fontSize: '0.85rem',
+                  background: 'var(--gold-shimmer)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: 'var(--radius-md)',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                {editingProduct ? 'Save Product' : 'Add Product'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       {/* Search & Filter Bar */}
       <div
         style={{
@@ -414,188 +593,6 @@ export default function ProductsPage() {
           </table>
         </div>
       </div>
-
-      {/* Add / Edit Product Modal */}
-      {isModalOpen && (
-        <div className="modal-backdrop" onClick={() => setIsModalOpen(false)}>
-          <div
-            className="modal-content"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '620px',
-              width: '100%',
-              backgroundColor: '#ffffff',
-              borderRadius: 'var(--radius-lg)',
-              border: '2px solid var(--border-gold)',
-              boxShadow: 'var(--shadow-lg)',
-              overflow: 'hidden'
-            }}
-          >
-            <div
-              style={{
-                padding: '20px 24px',
-                borderBottom: '1.5px solid var(--border-gold)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                background: 'linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Package size={20} color="var(--gold-500)" />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  {editingProduct ? 'Edit Product' : 'Add New Product'}
-                </h3>
-              </div>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveProduct} style={{ padding: '24px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px', marginBottom: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Product ID *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.id}
-                    onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                    placeholder="PRD-101"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Product Name *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Fully Synthetic Engine Oil 5W-40"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Product Code / SKU
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.partNumber}
-                    onChange={(e) => setFormData({ ...formData, partNumber: e.target.value.toUpperCase() })}
-                    placeholder="e.g. CAS-5W40-4L"
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Brand *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.brand}
-                    onChange={(e) => setFormData({ ...formData, brand: e.target.value })}
-                    placeholder="e.g. Castrol, Bosch, Mobil 1..."
-                    required
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Category
-                  </label>
-                  <select
-                    className="form-input"
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  >
-                    <option value="Lubricants & Fluids">Lubricants & Fluids</option>
-                    <option value="Filters">Filters</option>
-                    <option value="Braking System">Braking System</option>
-                    <option value="Ignition & Electrical">Ignition & Electrical</option>
-                    <option value="Suspension & Steering">Suspension & Steering</option>
-                    <option value="Accessories">Accessories</option>
-                    <option value="General">General</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Selling Price (₹) *
-                  </label>
-                  <input
-                    type="number"
-                    className="form-input"
-                    value={formData.sellingPrice}
-                    onChange={(e) => setFormData({ ...formData, sellingPrice: e.target.value })}
-                    placeholder="4200"
-                    min="0"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                  Available Quantity / Stock *
-                </label>
-                <input
-                  type="number"
-                  className="form-input"
-                  value={formData.availableQuantity}
-                  onChange={(e) => setFormData({ ...formData, availableQuantity: e.target.value })}
-                  placeholder="10"
-                  min="0"
-                  required
-                />
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '24px' }}>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="btn-outline"
-                  style={{ padding: '8px 18px', fontSize: '0.85rem' }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn-primary"
-                  style={{
-                    padding: '8px 24px',
-                    fontSize: '0.85rem',
-                    background: 'var(--gold-shimmer)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: 'var(--radius-md)',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  {editingProduct ? 'Save Product' : 'Add Product'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

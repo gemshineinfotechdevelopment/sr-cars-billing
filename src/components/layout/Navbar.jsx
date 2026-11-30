@@ -1,18 +1,7 @@
 import React from 'react';
-import { useBilling } from '../../context/useBilling';
-import { Plus, Menu } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 
 export default function Navbar({ onToggleSidebar }) {
-  const { 
-    setIsInvoiceModalOpen, 
-    setInvoiceToEdit 
-  } = useBilling();
-
-  const handleOpenNewInvoice = () => {
-    setInvoiceToEdit(null);
-    setIsInvoiceModalOpen(true);
-  };
-
   return (
     <header
       className="top-navbar no-print"
@@ -30,7 +19,7 @@ export default function Navbar({ onToggleSidebar }) {
         boxShadow: 'var(--shadow-sm)'
       }}
     >
-      {/* Left: Mobile Toggle */}
+      {/* Left: Mobile Toggle & Brand Tagline */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
         <button
           className="btn-icon mobile-menu-btn"
@@ -40,31 +29,37 @@ export default function Navbar({ onToggleSidebar }) {
         >
           <Menu size={20} />
         </button>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: 'var(--gold-600)', letterSpacing: '0.5px' }}>
+            SR CARS
+          </span>
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>•</span>
+          <span style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            Luxury Automotive Care & Performance Center
+          </span>
+        </div>
       </div>
 
-      {/* Right: Quick New Invoice CTA */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '18px' }}>
-        <button
-          onClick={handleOpenNewInvoice}
-          className="btn-primary"
+      {/* Right: Status Indicator */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div
           style={{
-            display: 'flex',
+            display: 'inline-flex',
             alignItems: 'center',
-            gap: '8px',
-            padding: '9px 18px',
-            fontSize: '0.86rem',
+            gap: '6px',
+            fontSize: '0.75rem',
             fontWeight: 700,
-            borderRadius: 'var(--radius-full)',
-            background: 'var(--gold-shimmer)',
-            color: '#ffffff',
-            border: 'none',
-            boxShadow: 'var(--shadow-gold)',
-            cursor: 'pointer'
+            color: '#059669',
+            backgroundColor: '#ecfdf5',
+            padding: '4px 10px',
+            borderRadius: '999px',
+            border: '1px solid #a7f3d0'
           }}
         >
-          <Plus size={16} />
-          <span>New Invoice</span>
-        </button>
+          <Sparkles size={13} color="#059669" />
+          <span>System Online</span>
+        </div>
       </div>
     </header>
   );

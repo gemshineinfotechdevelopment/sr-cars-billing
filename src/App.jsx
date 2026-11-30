@@ -4,7 +4,6 @@ import { useBilling } from './context/useBilling';
 import Navbar from './components/layout/Navbar';
 import Sidebar from './components/layout/Sidebar';
 import ToastContainer from './components/common/ToastContainer';
-import InvoiceModal from './components/invoices/InvoiceModal';
 import InvoiceViewModal from './components/invoices/InvoiceViewModal';
 
 // 7 Dedicated Application Pages
@@ -19,11 +18,11 @@ import SettingsPage from './pages/SettingsPage';
 import './App.css';
 
 function MainApp() {
-  const { activeTab, invoiceToEdit, isInvoiceModalOpen } = useBilling();
+  const { activeTab, selectedInvoiceForView } = useBilling();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
-    <div className="app-container">
+    <div className={`app-container ${selectedInvoiceForView ? 'invoice-preview-active' : ''}`}>
       {/* Sidebar navigation */}
       <Sidebar 
         isOpen={isSidebarOpen} 
@@ -46,9 +45,6 @@ function MainApp() {
       </div>
 
       {/* Global Modals & Notifications */}
-      {isInvoiceModalOpen && (
-        <InvoiceModal key={invoiceToEdit ? invoiceToEdit.id : 'new-invoice'} />
-      )}
       <InvoiceViewModal />
       <ToastContainer />
     </div>

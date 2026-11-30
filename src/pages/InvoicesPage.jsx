@@ -1,22 +1,14 @@
 import React, { useState } from 'react';
 import { useBilling } from '../context/useBilling';
+import InvoiceModal from '../components/invoices/InvoiceModal';
 import { 
   Plus, 
   Search, 
-  ReceiptText, 
   Printer, 
   Trash2, 
   Edit3, 
-  CheckCircle2, 
   Eye, 
-  Download, 
-  Filter, 
-  IndianRupee, 
-  Clock, 
-  Car, 
-  User, 
-  Sparkles,
-  ArrowUpDown
+  Download
 } from 'lucide-react';
 
 export default function InvoicesPage() {
@@ -24,15 +16,20 @@ export default function InvoicesPage() {
     invoices, 
     formatCurrency, 
     setSelectedInvoiceForView, 
+    isInvoiceModalOpen,
     setIsInvoiceModalOpen, 
+    invoiceToEdit,
     setInvoiceToEdit, 
-    deleteInvoice, 
-    markPayment 
+    deleteInvoice
   } = useBilling();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortBy, setSortBy] = useState('newest');
+
+  if (isInvoiceModalOpen) {
+    return <InvoiceModal key={invoiceToEdit ? invoiceToEdit.id : 'new-invoice'} />;
+  }
 
   // Filtered & Sorted Invoices
   const filteredInvoices = invoices.filter((inv) => {
@@ -491,7 +488,7 @@ export default function InvoicesPage() {
                     {/* Actions */}
                     <td style={{ padding: '14px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                       <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
-                        {/* View A4 Print Preview */}
+                        {/* View & Print A4 Invoice Preview */}
                         <button
                           onClick={() => setSelectedInvoiceForView(inv)}
                           title="Preview & Print A4 Invoice"
@@ -507,13 +504,10 @@ export default function InvoicesPage() {
                           <Eye size={15} />
                         </button>
 
-                        {/* Print Invoice Directly */}
+                        {/* Print Invoice (Opens Preview First) */}
                         <button
-                          onClick={() => {
-                            setSelectedInvoiceForView(inv);
-                            setTimeout(() => window.print(), 300);
-                          }}
-                          title="Print Invoice"
+                          onClick={() => setSelectedInvoiceForView(inv)}
+                          title="Print Invoice (Preview First)"
                           style={{
                             padding: '6px',
                             borderRadius: '6px',

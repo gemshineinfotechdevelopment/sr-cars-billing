@@ -192,6 +192,203 @@ export default function ServicesPage() {
         )}
       </div>
 
+      {/* Inline Add / Edit Service Form (NO POPUP) */}
+      {isModalOpen && (
+        <div
+          style={{
+            backgroundColor: '#ffffff',
+            borderRadius: 'var(--radius-lg)',
+            border: '2px solid var(--border-gold)',
+            boxShadow: 'var(--shadow-md)',
+            padding: '24px 28px',
+            marginBottom: '26px'
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '18px',
+              borderBottom: '1.5px solid var(--border-gold)',
+              paddingBottom: '12px'
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              <Wrench size={20} color="var(--gold-500)" />
+              <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
+                {editingService ? 'Edit Service Details' : 'Add New Automotive Service'}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="btn-outline"
+              style={{ padding: '6px 14px', fontSize: '0.8rem' }}
+            >
+              Cancel
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Service ID
+                  </label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={formData.id}
+                    onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                    placeholder="SRV-001"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Service Name *
+                  </label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="e.g. Engine Oil Change"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Service Description
+                </label>
+                <textarea
+                  className="form-input"
+                  rows={2}
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  placeholder="Describe tasks included in this service..."
+                  style={{ resize: 'vertical' }}
+                />
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '14px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Category *
+                  </label>
+                  <select
+                    className="form-input"
+                    value={formData.category}
+                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+                  >
+                    <option value="Periodic Maintenance">Periodic Maintenance</option>
+                    <option value="Washing & Cleaning">Washing & Cleaning</option>
+                    <option value="Detailing">Detailing</option>
+                    <option value="Wheel & Tyre">Wheel & Tyre</option>
+                    <option value="Electrical & AC">Electrical & AC</option>
+                    <option value="Mechanical Repair">Mechanical Repair</option>
+                    <option value="Body Shop">Body Shop</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Price (₹) *
+                  </label>
+                  <input
+                    type="number"
+                    className="form-input"
+                    value={formData.price}
+                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                    placeholder="1800"
+                    min="0"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    GST (%)
+                  </label>
+                  <select
+                    className="form-input"
+                    value={formData.gstPercentage}
+                    onChange={(e) => setFormData({ ...formData, gstPercentage: Number(e.target.value) })}
+                  >
+                    <option value={18}>18% (Standard)</option>
+                    <option value={28}>28% (Luxury)</option>
+                    <option value={12}>12%</option>
+                    <option value={5}>5%</option>
+                    <option value={0}>0% (Exempt)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Estimated Duration
+                  </label>
+                  <input
+                    type="text"
+                    className="form-input"
+                    value={formData.estimatedDuration}
+                    onChange={(e) => setFormData({ ...formData, estimatedDuration: e.target.value })}
+                    placeholder="e.g. 45 mins, 2 hours"
+                  />
+                </div>
+
+                <div>
+                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                    Status
+                  </label>
+                  <select
+                    className="form-input"
+                    value={formData.status}
+                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                  >
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '22px' }}>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="btn-outline"
+                style={{ padding: '8px 20px', fontSize: '0.85rem' }}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="btn-primary"
+                style={{
+                  padding: '8px 24px',
+                  fontSize: '0.85rem',
+                  background: 'var(--gold-shimmer)',
+                  color: '#ffffff',
+                  border: 'none',
+                  borderRadius: 'var(--radius-md)',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                {editingService ? 'Save Service' : 'Add Service'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
       {/* Search Bar */}
       <div
         style={{
@@ -404,206 +601,6 @@ export default function ServicesPage() {
           </table>
         </div>
       </div>
-
-      {/* Add / Edit Service Modal */}
-      {isModalOpen && (
-        <div className="modal-backdrop" onClick={() => setIsModalOpen(false)}>
-          <div
-            className="modal-content"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              maxWidth: '580px',
-              width: '100%',
-              backgroundColor: '#ffffff',
-              borderRadius: 'var(--radius-lg)',
-              border: '2px solid var(--border-gold)',
-              boxShadow: 'var(--shadow-lg)',
-              overflow: 'hidden'
-            }}
-          >
-            <div
-              style={{
-                padding: '20px 24px',
-                borderBottom: '1.5px solid var(--border-gold)',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                background: 'linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Wrench size={20} color="var(--gold-500)" />
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  {editingService ? 'Edit Service' : 'Add New Service'}
-                </h3>
-              </div>
-              <button
-                onClick={() => setIsModalOpen(false)}
-                style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)' }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} style={{ padding: '24px' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px' }}>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Service ID *
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      value={formData.id}
-                      onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                      placeholder="SRV-001"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Service Name *
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      placeholder="e.g. Engine Oil Change"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Service Description
-                  </label>
-                  <textarea
-                    className="form-input"
-                    rows={3}
-                    value={formData.description}
-                    onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Describe tasks included in this service..."
-                    style={{ resize: 'vertical' }}
-                  />
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px' }}>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Category *
-                    </label>
-                    <select
-                      className="form-input"
-                      value={formData.category}
-                      onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    >
-                      <option value="Periodic Maintenance">Periodic Maintenance</option>
-                      <option value="Washing & Cleaning">Washing & Cleaning</option>
-                      <option value="Detailing">Detailing</option>
-                      <option value="Wheel & Tyre">Wheel & Tyre</option>
-                      <option value="Electrical & AC">Electrical & AC</option>
-                      <option value="Mechanical Repair">Mechanical Repair</option>
-                      <option value="Body Shop">Body Shop</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Price (₹) *
-                    </label>
-                    <input
-                      type="number"
-                      className="form-input"
-                      value={formData.price}
-                      onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                      placeholder="1800"
-                      min="0"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      GST (%)
-                    </label>
-                    <select
-                      className="form-input"
-                      value={formData.gstPercentage}
-                      onChange={(e) => setFormData({ ...formData, gstPercentage: Number(e.target.value) })}
-                    >
-                      <option value={18}>18% (Standard)</option>
-                      <option value={28}>28% (Luxury)</option>
-                      <option value={12}>12%</option>
-                      <option value={5}>5%</option>
-                      <option value={0}>0% (Exempt)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Estimated Duration
-                    </label>
-                    <input
-                      type="text"
-                      className="form-input"
-                      value={formData.estimatedDuration}
-                      onChange={(e) => setFormData({ ...formData, estimatedDuration: e.target.value })}
-                      placeholder="e.g. 45 mins, 2 hours"
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                      Status
-                    </label>
-                    <select
-                      className="form-input"
-                      value={formData.status}
-                      onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    >
-                      <option value="Active">Active</option>
-                      <option value="Inactive">Inactive</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '12px', marginTop: '24px' }}>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="btn-outline"
-                  style={{ padding: '8px 18px', fontSize: '0.85rem' }}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn-primary"
-                  style={{
-                    padding: '8px 22px',
-                    fontSize: '0.85rem',
-                    background: 'var(--gold-shimmer)',
-                    color: '#ffffff',
-                    border: 'none',
-                    borderRadius: 'var(--radius-md)',
-                    fontWeight: 700,
-                    cursor: 'pointer'
-                  }}
-                >
-                  {editingService ? 'Save Service' : 'Add Service'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
