@@ -560,7 +560,6 @@ export default function Dashboard() {
               <tr style={{ borderBottom: '1.5px solid var(--border-subtle)', color: 'var(--text-muted)', fontSize: '0.74rem', textTransform: 'uppercase' }}>
                 <th style={{ padding: '10px 14px' }}>Invoice No</th>
                 <th style={{ padding: '10px 14px' }}>Date</th>
-                <th style={{ padding: '10px 14px' }}>Job Card</th>
                 <th style={{ padding: '10px 14px' }}>Customer</th>
                 <th style={{ padding: '10px 14px' }}>Vehicle</th>
                 <th style={{ padding: '10px 14px' }}>Grand Total</th>
@@ -583,9 +582,6 @@ export default function Dashboard() {
                   </td>
                   <td style={{ padding: '14px', color: 'var(--text-secondary)' }}>
                     {inv.date}
-                  </td>
-                  <td style={{ padding: '14px', color: 'var(--gold-600)', fontWeight: 600 }}>
-                    {inv.jobCardNumber || 'JC-2026'}
                   </td>
                   <td style={{ padding: '14px' }}>
                     <div style={{ fontWeight: 700, color: 'var(--text-primary)' }}>

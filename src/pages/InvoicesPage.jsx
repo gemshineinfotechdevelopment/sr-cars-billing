@@ -38,8 +38,7 @@ export default function InvoicesPage() {
       inv.customer?.name?.toLowerCase().includes(q) ||
       inv.customer?.phone?.includes(q) ||
       inv.vehicle?.regNumber?.toLowerCase().includes(q) ||
-      inv.vehicle?.model?.toLowerCase().includes(q) ||
-      inv.jobCardNumber?.toLowerCase().includes(q)
+      inv.vehicle?.model?.toLowerCase().includes(q)
     );
   }).sort((a, b) => {
     if (sortBy === 'newest') return new Date(b.date) - new Date(a.date);
@@ -58,8 +57,6 @@ export default function InvoicesPage() {
     const headers = [
       'Invoice No',
       'Date',
-      'Job Card',
-      'Invoice Type',
       'Customer Name',
       'Mobile',
       'Vehicle Reg',
@@ -79,8 +76,6 @@ export default function InvoicesPage() {
     const rows = filteredInvoices.map((inv) => [
       `"${inv.invoiceNumber}"`,
       `"${inv.date}"`,
-      `"${inv.jobCardNumber || ''}"`,
-      `"${inv.invoiceType || 'Tax Invoice'}"`,
       `"${inv.customer?.name || ''}"`,
       `"${inv.customer?.phone || ''}"`,
       `"${inv.vehicle?.regNumber || ''}"`,
@@ -274,7 +269,7 @@ export default function InvoicesPage() {
           <input
             type="text"
             className="form-input"
-            placeholder="Search by invoice number, customer name, mobile, vehicle reg or job card..."
+            placeholder="Search by invoice number, customer name, mobile or vehicle reg..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -328,7 +323,7 @@ export default function InvoicesPage() {
                 }}
               >
                 <th style={{ padding: '12px 14px' }}>Invoice No</th>
-                <th style={{ padding: '12px 14px' }}>Date & Job Card</th>
+                <th style={{ padding: '12px 14px' }}>Invoice Date</th>
                 <th style={{ padding: '12px 14px' }}>Customer Details</th>
                 <th style={{ padding: '12px 14px' }}>Vehicle Details</th>
                 <th style={{ padding: '12px 14px' }}>Items Summary</th>
@@ -356,27 +351,12 @@ export default function InvoicesPage() {
                       <div style={{ fontWeight: 800, color: 'var(--text-primary)' }}>
                         {inv.invoiceNumber}
                       </div>
-                      <span
-                        style={{
-                          fontSize: '0.7rem',
-                          color: 'var(--gold-600)',
-                          background: 'rgba(37,99,235,0.12)',
-                          padding: '1px 6px',
-                          borderRadius: '4px',
-                          fontWeight: 700
-                        }}
-                      >
-                        {inv.invoiceType || 'Tax Invoice'}
-                      </span>
                     </td>
 
-                    {/* Date & Job Card */}
+                    {/* Invoice Date */}
                     <td style={{ padding: '14px', whiteSpace: 'nowrap' }}>
                       <div style={{ color: 'var(--text-primary)', fontWeight: 600 }}>
                         {inv.date}
-                      </div>
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                        {inv.jobCardNumber || 'JC-2026-1041'}
                       </div>
                     </td>
 

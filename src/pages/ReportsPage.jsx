@@ -10,47 +10,56 @@ import {
 export default function ReportsPage() {
   const { invoices, spareParts, formatCurrency } = useBilling();
 
-  // Date Range Filter: 'ALL' | 'TODAY' | 'THIS_WEEK' | 'THIS_MONTH' | 'THIS_QUARTER' | 'THIS_YEAR' | 'CUSTOM'
+  // Date Range Filter: 'ALL' | 'TODAY' | 'DATE' | 'THIS_WEEK' | 'THIS_MONTH' | 'THIS_YEAR' | 'CUSTOM'
   const [dateRange, setDateRange] = useState('ALL');
+  const [selectedDate, setSelectedDate] = useState('');
   const [startDate, setStartDate] = useState('');
   const [endDate, setEndDate] = useState('');
   const [sortBy, setSortBy] = useState('newest');
+
+  const toLocalDateString = (date = new Date()) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
 
   // Filter invoices by date range
   const filteredInvoices = useMemo(() => {
     return invoices.filter((inv) => {
       if (dateRange === 'ALL') return true;
-      const invDate = new Date(inv.date);
+      const invDateStr = String(inv.date || '').slice(0, 10);
+      if (!invDateStr) return false;
       const now = new Date();
 
       if (dateRange === 'TODAY') {
-        const todayStr = now.toISOString().split('T')[0];
-        return inv.date === todayStr;
+        return invDateStr === toLocalDateString(now);
+      }
+      if (dateRange === 'DATE') {
+        if (!selectedDate) return true;
+        return invDateStr === selectedDate;
       }
       if (dateRange === 'THIS_WEEK') {
-        const weekAgo = new Date(now.getTime() - 7 * 86400000);
-        return invDate >= weekAgo;
+        const weekStart = new Date(now);
+        weekStart.setDate(now.getDate() - now.getDay());
+        return invDateStr >= toLocalDateString(weekStart) && invDateStr <= toLocalDateString(now);
       }
       if (dateRange === 'THIS_MONTH') {
-        return invDate.getMonth() === now.getMonth() && invDate.getFullYear() === now.getFullYear();
-      }
-      if (dateRange === 'THIS_QUARTER') {
-        const currQuarter = Math.floor(now.getMonth() / 3);
-        const invQuarter = Math.floor(invDate.getMonth() / 3);
-        return currQuarter === invQuarter && invDate.getFullYear() === now.getFullYear();
+        const monthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        return invDateStr.startsWith(monthPrefix);
       }
       if (dateRange === 'THIS_YEAR') {
-        return invDate.getFullYear() === now.getFullYear();
+        return invDateStr.startsWith(String(now.getFullYear()));
       }
       if (dateRange === 'CUSTOM') {
         if (!startDate && !endDate) return true;
-        const start = startDate ? new Date(startDate) : new Date('2000-01-01');
-        const end = endDate ? new Date(endDate) : new Date('2099-12-31');
-        return invDate >= start && invDate <= end;
+        if (startDate && invDateStr < startDate) return false;
+        if (endDate && invDateStr > endDate) return false;
+        return true;
       }
       return true;
     });
-  }, [invoices, dateRange, startDate, endDate]);
+  }, [invoices, dateRange, selectedDate, startDate, endDate]);
 
   // Sort invoices according to sortBy option
   const sortedInvoices = useMemo(() => {
@@ -296,11 +305,82 @@ export default function ReportsPage() {
             >
               <option value="ALL">All Time</option>
               <option value="TODAY">Today</option>
+              <option value="DATE">Specific Date</option>
+              <option value="THIS_WEEK">This Week</option>
               <option value="THIS_MONTH">This Month</option>
               <option value="THIS_YEAR">This Year</option>
               <option value="CUSTOM">Custom Range</option>
             </select>
           </div>
+
+          {/* Date Filter Inputs */}
+          {dateRange === 'DATE' ? (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <label style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+                Date:
+              </label>
+              <input
+                type="date"
+                className="form-input"
+                value={selectedDate}
+                onChange={(e) => setSelectedDate(e.target.value)}
+                style={{ height: '42px', padding: '0 12px', fontSize: '0.84rem' }}
+              />
+            </div>
+          ) : (
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <label style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--text-secondary)', whiteSpace: 'nowrap' }}>
+                From:
+              </label>
+              <input
+                type="date"
+                className="form-input"
+                value={startDate}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setStartDate(val);
+                  if (val || endDate) {
+                    setDateRange('CUSTOM');
+                  } else {
+                    setDateRange('ALL');
+                  }
+                }}
+                style={{ height: '42px', padding: '0 12px', fontSize: '0.84rem' }}
+              />
+              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>to</span>
+              <input
+                type="date"
+                className="form-input"
+                value={endDate}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setEndDate(val);
+                  if (startDate || val) {
+                    setDateRange('CUSTOM');
+                  } else {
+                    setDateRange('ALL');
+                  }
+                }}
+                style={{ height: '42px', padding: '0 12px', fontSize: '0.84rem' }}
+              />
+            </div>
+          )}
+
+          {(dateRange !== 'ALL' || selectedDate || startDate || endDate) && (
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => {
+                setDateRange('ALL');
+                setSelectedDate('');
+                setStartDate('');
+                setEndDate('');
+              }}
+              style={{ height: '42px', padding: '0 14px', fontSize: '0.82rem' }}
+            >
+              Clear Date
+            </button>
+          )}
 
           {/* Sort By Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -326,27 +406,6 @@ export default function ReportsPage() {
               <option value="oldest">Oldest First</option>
             </select>
           </div>
-
-          {/* Custom Date Inputs if CUSTOM selected */}
-          {dateRange === 'CUSTOM' && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-              <input
-                type="date"
-                className="form-input"
-                value={startDate}
-                onChange={(e) => setStartDate(e.target.value)}
-                style={{ height: '42px', padding: '0 12px', fontSize: '0.84rem' }}
-              />
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>to</span>
-              <input
-                type="date"
-                className="form-input"
-                value={endDate}
-                onChange={(e) => setEndDate(e.target.value)}
-                style={{ height: '42px', padding: '0 12px', fontSize: '0.84rem' }}
-              />
-            </div>
-          )}
         </div>
       </div>
 
@@ -395,7 +454,7 @@ export default function ReportsPage() {
                 sortedInvoices.map((inv) => (
                   <tr key={inv.id} style={{ borderBottom: '1px solid #e2e8f0' }}>
                     <td style={{ padding: '12px', fontWeight: 700, color: 'var(--text-primary)' }}>{inv.date}</td>
-                    <td style={{ padding: '12px' }}>{inv.invoiceNumber} ({inv.jobCardNumber})</td>
+                    <td style={{ padding: '12px' }}>{inv.invoiceNumber}</td>
                     <td style={{ padding: '12px' }}>{formatCurrency(inv.serviceSubtotal || 0)}</td>
                     <td style={{ padding: '12px' }}>{formatCurrency(inv.sparePartsSubtotal || 0)}</td>
                     <td style={{ padding: '12px' }}>{formatCurrency(inv.taxableAmount || 0)}</td>

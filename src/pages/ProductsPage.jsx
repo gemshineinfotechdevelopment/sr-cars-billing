@@ -5,8 +5,7 @@ import {
   Plus, 
   Search, 
   Edit3, 
-  Trash2, 
-  X
+  Trash2
 } from 'lucide-react';
 
 export default function ProductsPage() {
@@ -29,7 +28,6 @@ export default function ProductsPage() {
     name: '',
     partNumber: '',
     brand: 'Bosch',
-    category: 'Filters',
     sellingPrice: '',
     availableQuantity: '',
     gstPercentage: 18
@@ -41,13 +39,17 @@ export default function ProductsPage() {
   const totalBrandsCount = new Set(spareParts.map((p) => p.brand).filter(Boolean)).size;
 
   const openAddModal = () => {
+    const maxNum = spareParts.reduce((max, item) => {
+      const digits = String(item.id || '').replace(/\D/g, '');
+      const num = digits ? Number(digits) : 0;
+      return Number.isFinite(num) && num > max ? num : max;
+    }, 100);
     setEditingProduct(null);
     setFormData({
-      id: `PRD-${String(spareParts.length + 101)}`,
+      id: String(maxNum + 1).padStart(3, '0'),
       name: '',
       partNumber: '',
       brand: 'Bosch',
-      category: 'Filters',
       sellingPrice: '',
       availableQuantity: '',
       gstPercentage: 18
@@ -62,7 +64,6 @@ export default function ProductsPage() {
       name: prod.name,
       partNumber: prod.partNumber || '',
       brand: prod.brand || 'OEM',
-      category: prod.category || 'General',
       sellingPrice: prod.sellingPrice || '',
       availableQuantity: prod.availableQuantity || 0,
       gstPercentage: prod.gstPercentage || 18
@@ -98,7 +99,6 @@ export default function ProductsPage() {
       p.name.toLowerCase().includes(q) ||
       (p.partNumber && p.partNumber.toLowerCase().includes(q)) ||
       (p.brand && p.brand.toLowerCase().includes(q)) ||
-      (p.category && p.category.toLowerCase().includes(q)) ||
       p.id.toLowerCase().includes(q)
     );
   });
@@ -234,7 +234,7 @@ export default function ProductsPage() {
                   className="form-input"
                   value={formData.id}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  placeholder="PRD-101"
+                  placeholder="101"
                   required
                 />
               </div>
@@ -283,26 +283,7 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '14px', marginBottom: '14px' }}>
-              <div>
-                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                  Category
-                </label>
-                <select
-                  className="form-input"
-                  value={formData.category}
-                  onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                >
-                  <option value="Lubricants & Fluids">Lubricants & Fluids</option>
-                  <option value="Filters">Filters</option>
-                  <option value="Braking System">Braking System</option>
-                  <option value="Ignition & Electrical">Ignition & Electrical</option>
-                  <option value="Suspension & Steering">Suspension & Steering</option>
-                  <option value="Accessories">Accessories</option>
-                  <option value="General">General</option>
-                </select>
-              </div>
-
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px', marginBottom: '14px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
                   Selling Price (₹) *
@@ -384,7 +365,7 @@ export default function ProductsPage() {
           <input
             type="text"
             className="form-input"
-            placeholder="Search products by name, code, brand or category..."
+            placeholder="Search products by name, code, brand or product ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -425,7 +406,6 @@ export default function ProductsPage() {
                 <th style={{ padding: '12px 16px' }}>Product ID</th>
                 <th style={{ padding: '12px 16px' }}>Product Name & Code</th>
                 <th style={{ padding: '12px 16px' }}>Brand</th>
-                <th style={{ padding: '12px 16px' }}>Category</th>
                 <th style={{ padding: '12px 16px' }}>Selling Price</th>
                 <th style={{ padding: '12px 16px' }}>Available Quantity</th>
                 <th style={{ padding: '12px 16px', textAlign: 'right' }}>Actions</th>
@@ -434,7 +414,7 @@ export default function ProductsPage() {
             <tbody>
               {filteredProducts.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                  <td colSpan={6} style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
                     No products found matching your search.
                   </td>
                 </tr>
@@ -479,11 +459,6 @@ export default function ProductsPage() {
                       >
                         {prod.brand || 'OEM'}
                       </span>
-                    </td>
-
-                    {/* Category */}
-                    <td style={{ padding: '14px 16px', color: 'var(--text-secondary)', fontWeight: 600 }}>
-                      {prod.category}
                     </td>
 
                     {/* Price */}

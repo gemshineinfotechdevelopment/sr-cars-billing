@@ -4,12 +4,10 @@ import {
   Wrench, 
   Plus, 
   Search, 
-  Clock, 
   Edit3, 
   Trash2, 
   CheckCircle2, 
   XCircle, 
-  X, 
   Layers
 } from 'lucide-react';
 
@@ -32,26 +30,23 @@ export default function ServicesPage() {
   const initialForm = {
     id: '',
     name: '',
-    description: '',
-    category: 'Periodic Maintenance',
     price: '',
-    gstPercentage: 18,
-    estimatedDuration: '1 hour',
     status: 'Active'
   };
 
   const [formData, setFormData] = useState(initialForm);
 
   const openAddModal = () => {
+    const maxNum = services.reduce((max, item) => {
+      const digits = String(item.id || '').replace(/\D/g, '');
+      const num = digits ? Number(digits) : 0;
+      return Number.isFinite(num) && num > max ? num : max;
+    }, 0);
     setEditingService(null);
     setFormData({
-      id: `SRV-${String(services.length + 1).padStart(3, '0')}`,
+      id: String(maxNum + 1).padStart(3, '0'),
       name: '',
-      description: '',
-      category: 'Periodic Maintenance',
       price: '',
-      gstPercentage: 18,
-      estimatedDuration: '1 hour',
       status: 'Active'
     });
     setIsModalOpen(true);
@@ -62,11 +57,7 @@ export default function ServicesPage() {
     setFormData({
       id: service.id,
       name: service.name,
-      description: service.description || '',
-      category: service.category || 'Periodic Maintenance',
       price: service.price || '',
-      gstPercentage: service.gstPercentage || 18,
-      estimatedDuration: service.estimatedDuration || '1 hour',
       status: service.status || 'Active'
     });
     setIsModalOpen(true);
@@ -92,9 +83,7 @@ export default function ServicesPage() {
     const q = searchQuery.toLowerCase();
     return (
       srv.name.toLowerCase().includes(q) ||
-      srv.id.toLowerCase().includes(q) ||
-      (srv.description && srv.description.toLowerCase().includes(q)) ||
-      srv.category.toLowerCase().includes(q)
+      srv.id.toLowerCase().includes(q)
     );
   });
 
@@ -142,7 +131,7 @@ export default function ServicesPage() {
             Automotive Service Management
           </h1>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.86rem' }}>
-            Configure workshop labor rates, GST percentages, job duration and active service menus.
+            Configure workshop labor rates and active service menus.
           </p>
         </div>
 
@@ -231,131 +220,62 @@ export default function ServicesPage() {
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Service ID
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.id}
-                    onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                    placeholder="SRV-001"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Service Name *
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="e.g. Engine Oil Change"
-                    required
-                  />
-                </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Service ID
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={formData.id}
+                  onChange={(e) => setFormData({ ...formData, id: e.target.value })}
+                  placeholder="001"
+                  required
+                />
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                  Service Description
+                  Service Name *
                 </label>
-                <textarea
+                <input
+                  type="text"
                   className="form-input"
-                  rows={2}
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Describe tasks included in this service..."
-                  style={{ resize: 'vertical' }}
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="e.g. Engine Oil Change"
+                  required
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Category *
-                  </label>
-                  <select
-                    className="form-input"
-                    value={formData.category}
-                    onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                  >
-                    <option value="Periodic Maintenance">Periodic Maintenance</option>
-                    <option value="Washing & Cleaning">Washing & Cleaning</option>
-                    <option value="Detailing">Detailing</option>
-                    <option value="Wheel & Tyre">Wheel & Tyre</option>
-                    <option value="Electrical & AC">Electrical & AC</option>
-                    <option value="Mechanical Repair">Mechanical Repair</option>
-                    <option value="Body Shop">Body Shop</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Price (₹) *
-                  </label>
-                  <input
-                    type="number"
-                    className="form-input"
-                    value={formData.price}
-                    onChange={(e) => setFormData({ ...formData, price: e.target.value })}
-                    placeholder="1800"
-                    min="0"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    GST (%)
-                  </label>
-                  <select
-                    className="form-input"
-                    value={formData.gstPercentage}
-                    onChange={(e) => setFormData({ ...formData, gstPercentage: Number(e.target.value) })}
-                  >
-                    <option value={18}>18% (Standard)</option>
-                    <option value={28}>28% (Luxury)</option>
-                    <option value={12}>12%</option>
-                    <option value={5}>5%</option>
-                    <option value={0}>0% (Exempt)</option>
-                  </select>
-                </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Price (₹) *
+                </label>
+                <input
+                  type="number"
+                  className="form-input"
+                  value={formData.price}
+                  onChange={(e) => setFormData({ ...formData, price: e.target.value })}
+                  placeholder="1800"
+                  min="0"
+                  required
+                />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Estimated Duration
-                  </label>
-                  <input
-                    type="text"
-                    className="form-input"
-                    value={formData.estimatedDuration}
-                    onChange={(e) => setFormData({ ...formData, estimatedDuration: e.target.value })}
-                    placeholder="e.g. 45 mins, 2 hours"
-                  />
-                </div>
-
-                <div>
-                  <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
-                    Status
-                  </label>
-                  <select
-                    className="form-input"
-                    value={formData.status}
-                    onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                  >
-                    <option value="Active">Active</option>
-                    <option value="Inactive">Inactive</option>
-                  </select>
-                </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 700, marginBottom: '6px' }}>
+                  Status
+                </label>
+                <select
+                  className="form-input"
+                  value={formData.status}
+                  onChange={(e) => setFormData({ ...formData, status: e.target.value })}
+                >
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
               </div>
             </div>
 
@@ -409,7 +329,7 @@ export default function ServicesPage() {
           <input
             type="text"
             className="form-input"
-            placeholder="Search by service name, category or service ID..."
+            placeholder="Search by service name or service ID..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             style={{
@@ -448,10 +368,8 @@ export default function ServicesPage() {
                 }}
               >
                 <th style={{ padding: '12px 16px' }}>Service ID</th>
-                <th style={{ padding: '12px 16px' }}>Service Name & Details</th>
-                <th style={{ padding: '12px 16px' }}>Category</th>
-                <th style={{ padding: '12px 16px' }}>Rate & GST</th>
-                <th style={{ padding: '12px 16px' }}>Est. Duration</th>
+                <th style={{ padding: '12px 16px' }}>Service Name</th>
+                <th style={{ padding: '12px 16px' }}>Price</th>
                 <th style={{ padding: '12px 16px' }}>Status</th>
                 <th style={{ padding: '12px 16px', textAlign: 'right' }}>Actions</th>
               </tr>
@@ -459,15 +377,13 @@ export default function ServicesPage() {
             <tbody>
               {filteredServices.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
+                  <td colSpan={5} style={{ padding: '36px', textAlign: 'center', color: 'var(--text-muted)' }}>
                     No services found matching your criteria.
                   </td>
                 </tr>
               ) : (
                 filteredServices.map((srv) => {
                   const rate = Number(srv.price) || 0;
-                  const gst = Number(srv.gstPercentage) || 18;
-                  const totalWithGst = Math.round(rate * (1 + gst / 100));
 
                   return (
                     <tr
@@ -485,49 +401,17 @@ export default function ServicesPage() {
                         {srv.id}
                       </td>
 
-                      {/* Name & Description */}
-                      <td style={{ padding: '14px 16px', maxWidth: '320px' }}>
+                      {/* Name */}
+                      <td style={{ padding: '14px 16px' }}>
                         <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
                           {srv.name}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '3px', lineHeight: 1.3 }}>
-                          {srv.description}
-                        </div>
                       </td>
 
-                      {/* Category */}
-                      <td style={{ padding: '14px 16px' }}>
-                        <span
-                          style={{
-                            display: 'inline-block',
-                            padding: '3px 9px',
-                            borderRadius: '6px',
-                            backgroundColor: '#eff6ff',
-                            border: '1px solid var(--border-gold)',
-                            color: 'var(--gold-600)',
-                            fontSize: '0.76rem',
-                            fontWeight: 700
-                          }}
-                        >
-                          {srv.category}
-                        </span>
-                      </td>
-
-                      {/* Rate & GST */}
+                      {/* Price */}
                       <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
                         <div style={{ fontWeight: 800, fontSize: '0.92rem', color: 'var(--text-primary)' }}>
                           {formatCurrency(rate)}
-                        </div>
-                        <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)' }}>
-                          +{gst}% GST = <strong>{formatCurrency(totalWithGst)}</strong>
-                        </div>
-                      </td>
-
-                      {/* Duration */}
-                      <td style={{ padding: '14px 16px', whiteSpace: 'nowrap' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                          <Clock size={13} color="var(--gold-500)" />
-                          <span>{srv.estimatedDuration || '1 hour'}</span>
                         </div>
                       </td>
 

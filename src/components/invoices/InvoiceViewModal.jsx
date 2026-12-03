@@ -4,7 +4,6 @@ import {
   X, 
   Printer, 
   Download, 
-  CheckCircle2, 
   Edit3, 
   Crown
 } from 'lucide-react';
@@ -14,7 +13,6 @@ export default function InvoiceViewModal() {
     selectedInvoiceForView, 
     setSelectedInvoiceForView, 
     settings, 
-    markPayment,
     setInvoiceToEdit,
     setIsInvoiceModalOpen
   } = useBilling();
@@ -22,6 +20,13 @@ export default function InvoiceViewModal() {
   if (!selectedInvoiceForView) return null;
 
   const inv = selectedInvoiceForView;
+  const effectiveTaxRate =
+    inv.taxPercentage !== undefined
+      ? Number(inv.taxPercentage)
+      : inv.taxableAmount > 0
+        ? Math.round((((Number(inv.cgst) || 0) + (Number(inv.sgst) || 0)) / inv.taxableAmount) * 100)
+        : 18;
+  const halfTaxRate = Math.round((effectiveTaxRate / 2) * 10) / 10;
 
   const handlePrint = () => {
     window.print();
@@ -129,17 +134,6 @@ export default function InvoiceViewModal() {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            {inv.status !== 'Paid' && (
-              <button
-                onClick={() => markPayment(inv.id, inv.balanceAmount || inv.grandTotal || inv.totalAmount)}
-                className="btn-outline"
-                style={{ color: '#059669', borderColor: 'rgba(5, 150, 105, 0.4)', padding: '6px 14px', fontSize: '0.8rem', cursor: 'pointer' }}
-              >
-                <CheckCircle2 size={15} style={{ marginRight: '6px', verticalAlign: 'middle' }} />
-                <span>Mark Paid</span>
-              </button>
-            )}
-
             <button
               onClick={handleEditThis}
               className="btn-outline"
@@ -259,7 +253,7 @@ export default function InvoiceViewModal() {
                   marginBottom: '8px'
                 }}
               >
-                {inv.invoiceType || 'TAX INVOICE'}
+                TAX INVOICE
               </div>
 
               <div style={{ fontSize: '0.84rem', fontWeight: 800 }}>
@@ -267,9 +261,6 @@ export default function InvoiceViewModal() {
               </div>
               <div style={{ fontSize: '0.8rem', color: '#574f41', marginTop: '2px' }}>
                 Date: <strong>{inv.date}</strong>
-              </div>
-              <div style={{ fontSize: '0.8rem', color: '#574f41', marginTop: '2px' }}>
-                Job Card: <strong>{inv.jobCardNumber || 'JC-2026-1041'}</strong>
               </div>
               <div style={{ fontSize: '0.8rem', color: '#574f41', marginTop: '2px' }}>
                 Place of Supply: <strong>Telangana (36)</strong>
@@ -341,9 +332,6 @@ export default function InvoiceViewModal() {
               <div style={{ fontSize: '0.8rem', color: '#574f41', marginTop: '2px' }}>
                 Current Odometer: <strong>{inv.vehicle?.odometer || '—'}</strong>
               </div>
-              <div style={{ fontSize: '0.78rem', color: '#574f41', marginTop: '3px' }}>
-                Job Card Ref: <strong>{inv.jobCardNumber || 'JC-2026-1041'}</strong>
-              </div>
               <div style={{ fontSize: '0.78rem', color: '#059669', fontWeight: 700, marginTop: '3px' }}>
                 Service Advisor: Rahul Deshmukh
               </div>
@@ -359,13 +347,11 @@ export default function InvoiceViewModal() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f5eccf', borderBottom: '1.5px solid #b8860b', color: '#1a1610' }}>
-                    <th style={{ padding: '6px 8px', textAlign: 'left', width: '35px' }}>#</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'left', width: '48px', whiteSpace: 'nowrap' }}>S.No</th>
                     <th style={{ padding: '6px 8px', textAlign: 'left' }}>Service Description</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '50px' }}>Qty</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '90px' }}>Rate (₹)</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '80px' }}>Discount</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '65px' }}>GST</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '100px' }}>Amount (₹)</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '60px' }}>Qty</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '110px' }}>Rate (₹)</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '120px' }}>Amount (₹)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -375,17 +361,13 @@ export default function InvoiceViewModal() {
                       <td style={{ padding: '6px 8px', fontWeight: 700 }}>{s.name}</td>
                       <td style={{ padding: '6px 8px', textAlign: 'center' }}>{s.quantity || 1}</td>
                       <td style={{ padding: '6px 8px', textAlign: 'right' }}>{Number(s.rate).toLocaleString('en-IN')}</td>
-                      <td style={{ padding: '6px 8px', textAlign: 'right', color: s.discount ? '#059669' : '#574f41' }}>
-                        {s.discount ? `₹${Number(s.discount).toLocaleString('en-IN')}` : '—'}
-                      </td>
-                      <td style={{ padding: '6px 8px', textAlign: 'center' }}>{s.gst || 18}%</td>
                       <td style={{ padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>
                         {Number(s.amount).toLocaleString('en-IN')}
                       </td>
                     </tr>
                   ))}
                   <tr style={{ backgroundColor: '#fdfbf7', fontWeight: 700 }}>
-                    <td colSpan={6} style={{ padding: '6px 8px', textAlign: 'right' }}>
+                    <td colSpan={4} style={{ padding: '6px 8px', textAlign: 'right' }}>
                       Service Subtotal:
                     </td>
                     <td style={{ padding: '6px 8px', textAlign: 'right' }}>
@@ -406,14 +388,12 @@ export default function InvoiceViewModal() {
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
                 <thead>
                   <tr style={{ backgroundColor: '#f5eccf', borderBottom: '1.5px solid #b8860b', color: '#1a1610' }}>
-                    <th style={{ padding: '6px 8px', textAlign: 'left', width: '35px' }}>#</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'left', width: '48px', whiteSpace: 'nowrap' }}>S.No</th>
                     <th style={{ padding: '6px 8px', textAlign: 'left' }}>Part Name & Code</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '90px' }}>Part No</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '50px' }}>Qty</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '90px' }}>Unit Price (₹)</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '80px' }}>Discount</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '65px' }}>GST</th>
-                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '100px' }}>Amount (₹)</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '100px' }}>Part No</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'center', width: '55px' }}>Qty</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '105px' }}>Unit Price (₹)</th>
+                    <th style={{ padding: '6px 8px', textAlign: 'right', width: '115px' }}>Amount (₹)</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -426,17 +406,13 @@ export default function InvoiceViewModal() {
                       </td>
                       <td style={{ padding: '6px 8px', textAlign: 'center' }}>{p.quantity || 1}</td>
                       <td style={{ padding: '6px 8px', textAlign: 'right' }}>{Number(p.unitPrice).toLocaleString('en-IN')}</td>
-                      <td style={{ padding: '6px 8px', textAlign: 'right', color: p.discount ? '#059669' : '#574f41' }}>
-                        {p.discount ? `₹${Number(p.discount).toLocaleString('en-IN')}` : '—'}
-                      </td>
-                      <td style={{ padding: '6px 8px', textAlign: 'center' }}>{p.gst || 18}%</td>
                       <td style={{ padding: '6px 8px', textAlign: 'right', fontWeight: 700 }}>
                         {Number(p.amount).toLocaleString('en-IN')}
                       </td>
                     </tr>
                   ))}
                   <tr style={{ backgroundColor: '#fdfbf7', fontWeight: 700 }}>
-                    <td colSpan={7} style={{ padding: '6px 8px', textAlign: 'right' }}>
+                    <td colSpan={5} style={{ padding: '6px 8px', textAlign: 'right' }}>
                       Products Subtotal:
                     </td>
                     <td style={{ padding: '6px 8px', textAlign: 'right' }}>
@@ -460,49 +436,8 @@ export default function InvoiceViewModal() {
               marginBottom: '16px'
             }}
           >
-            {/* Left Column: Bank Details, QR & Terms */}
+            {/* Left Column: Bank Details & Terms */}
             <div>
-              {/* Payment Details Stamp */}
-              <div
-                style={{
-                  padding: '10px 12px',
-                  backgroundColor: '#fbf7ee',
-                  border: '1.5px solid #b8860b',
-                  borderRadius: '8px',
-                  marginBottom: '10px'
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', color: '#b8860b', letterSpacing: '1px' }}>
-                    Payment Information
-                  </span>
-                  <span
-                    style={{
-                      padding: '2px 8px',
-                      borderRadius: '999px',
-                      fontSize: '0.7rem',
-                      fontWeight: 800,
-                      backgroundColor: inv.status === 'Paid' ? '#d1fae5' : '#fef3c7',
-                      color: inv.status === 'Paid' ? '#065f46' : '#92400e'
-                    }}
-                  >
-                    STATUS: {inv.status?.toUpperCase()}
-                  </span>
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#574f41' }}>
-                  Method: <strong>{inv.paymentMethod}</strong>
-                  {inv.transactionId && ` • Ref: ${inv.transactionId}`}
-                </div>
-                <div style={{ fontSize: '0.78rem', color: '#574f41', marginTop: '2px' }}>
-                  Amount Paid: <strong>₹{Number(inv.amountPaid || inv.grandTotal || 0).toLocaleString('en-IN')}</strong>
-                  {inv.balanceAmount > 0 && (
-                    <span style={{ color: '#dc2626', fontWeight: 800, marginLeft: '8px' }}>
-                      • Balance Due: ₹{Number(inv.balanceAmount).toLocaleString('en-IN')}
-                    </span>
-                  )}
-                </div>
-              </div>
-
               {/* Bank Details */}
               <div style={{ fontSize: '0.74rem', color: '#574f41', lineHeight: 1.35, marginBottom: '10px' }}>
                 <strong style={{ color: '#1a1610', textTransform: 'uppercase', fontSize: '0.72rem', letterSpacing: '0.5px' }}>
@@ -558,12 +493,12 @@ export default function InvoiceViewModal() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#574f41', fontSize: '0.76rem' }}>
-                <span>Central GST (CGST @ 9%):</span>
+                <span>Central GST (CGST @ {halfTaxRate}%):</span>
                 <span>₹{Number(inv.cgst || 0).toLocaleString('en-IN')}</span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', padding: '2px 0', color: '#574f41', fontSize: '0.76rem' }}>
-                <span>State GST (SGST @ 9%):</span>
+                <span>State GST (SGST @ {halfTaxRate}%):</span>
                 <span>₹{Number(inv.sgst || 0).toLocaleString('en-IN')}</span>
               </div>
 
@@ -652,19 +587,6 @@ export default function InvoiceViewModal() {
             </span>
             <span style={{ fontSize: '1.15rem', fontWeight: 900, color: 'var(--gold-600)', fontFamily: 'var(--font-display)' }}>
               ₹{Number(inv.grandTotal || inv.totalAmount || 0).toLocaleString('en-IN')}
-            </span>
-            <span
-              style={{
-                marginLeft: '6px',
-                padding: '2px 8px',
-                borderRadius: '999px',
-                fontSize: '0.72rem',
-                fontWeight: 800,
-                backgroundColor: inv.status === 'Paid' ? '#d1fae5' : '#fef3c7',
-                color: inv.status === 'Paid' ? '#065f46' : '#92400e'
-              }}
-            >
-              {inv.status?.toUpperCase()}
             </span>
           </div>
 

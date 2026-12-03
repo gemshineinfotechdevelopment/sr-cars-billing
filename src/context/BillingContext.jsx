@@ -134,13 +134,25 @@ export function BillingProvider({ children }) {
     return symbol + ' ' + num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
   };
 
+  // Helper: Generate pure numeric ID/Number without any prefix
+  const getNextNumericCode = (items, key = 'id') => {
+    const maxNum = items.reduce((max, item) => {
+      const match = String(item[key] || '').match(/(\d+)$/);
+      const num = match ? parseInt(match[1], 10) : 0;
+      return num > max ? num : max;
+    }, 0);
+    return String(maxNum + 1).padStart(3, '0');
+  };
+
+  const normalizePhone10 = (val) => String(val || '').replace(/\D/g, '').slice(-10);
+
   // -------------------------
   // Customer Handlers
   // -------------------------
   const addCustomer = (customerData) => {
     const newCustomer = {
       ...customerData,
-      id: customerData.id || `CUST-${String(customers.length + 1).padStart(3, '0')}`,
+      id: customerData.id || getNextNumericCode(customers, 'id'),
       createdAt: new Date().toISOString().split('T')[0],
       vehicles: customerData.vehicles || []
     };
@@ -188,7 +200,7 @@ export function BillingProvider({ children }) {
   const addService = (serviceData) => {
     const newService = {
       ...serviceData,
-      id: serviceData.id || `SRV-${String(services.length + 1).padStart(3, '0')}`,
+      id: serviceData.id || getNextNumericCode(services, 'id'),
       price: Number(serviceData.price) || 0,
       gstPercentage: Number(serviceData.gstPercentage) || 18,
       status: serviceData.status || 'Active'
@@ -235,7 +247,7 @@ export function BillingProvider({ children }) {
   const addSparePart = (partData) => {
     const newPart = {
       ...partData,
-      id: partData.id || `PRT-${String(spareParts.length + 101)}`,
+      id: partData.id || getNextNumericCode(spareParts, 'id'),
       purchasePrice: Number(partData.purchasePrice) || 0,
       sellingPrice: Number(partData.sellingPrice) || 0,
       availableQuantity: Number(partData.availableQuantity) || 0,
@@ -308,12 +320,46 @@ export function BillingProvider({ children }) {
   // Invoice Handlers & Inventory Sync
   // -------------------------
   const addInvoice = (invoiceData) => {
-    const invCount = invoices.length + 1;
-    const prefix = settings?.invoicePrefix || 'SRC-2026-';
-    const autoNumber = invoiceData.invoiceNumber || `${prefix}${String(invCount).padStart(3, '0')}`;
+    const autoNumber = invoiceData.invoiceNumber?.trim() || getNextNumericCode(invoices, 'invoiceNumber');
+
+    // Auto-add new customer to Customers section if not already existing
+    const typedPhone10 = normalizePhone10(invoiceData.customer?.phone);
+    let resolvedCustomerId = invoiceData.customerId || '';
+
+    if (!resolvedCustomerId && typedPhone10) {
+      const existingCustomer = customers.find((c) => normalizePhone10(c.phone) === typedPhone10);
+      if (existingCustomer) {
+        resolvedCustomerId = existingCustomer.id;
+      } else if (invoiceData.customer?.name?.trim()) {
+        const newCustId = getNextNumericCode(customers, 'id');
+        const newCustomer = {
+          id: newCustId,
+          name: invoiceData.customer.name.trim(),
+          phone: invoiceData.customer.phone.trim(),
+          email: invoiceData.customer.email?.trim() || '',
+          address: invoiceData.customer.address?.trim() || '',
+          gstin: invoiceData.customer.gstin?.trim() || '',
+          createdAt: new Date().toISOString().split('T')[0],
+          vehicles: invoiceData.vehicle?.regNumber?.trim()
+            ? [
+                {
+                  id: `VEH-${Date.now().toString().slice(-4)}`,
+                  vehicleNumber: invoiceData.vehicle.regNumber.trim(),
+                  brand: invoiceData.vehicle.brand || '',
+                  model: invoiceData.vehicle.model || '',
+                  odometer: invoiceData.vehicle.odometer || ''
+                }
+              ]
+            : []
+        };
+        setCustomers((prev) => [newCustomer, ...prev]);
+        resolvedCustomerId = newCustId;
+      }
+    }
 
     const newInvoice = {
       ...invoiceData,
+      customerId: resolvedCustomerId,
       id: invoiceData.id || `inv-${Date.now()}`,
       invoiceNumber: autoNumber,
       totalAmount: invoiceData.grandTotal || invoiceData.totalAmount || 0,

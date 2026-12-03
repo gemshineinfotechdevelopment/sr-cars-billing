@@ -12,8 +12,8 @@ export const initialSettings = {
   pan: "AABCU9603R",
   
   // Invoice Settings
-  invoicePrefix: "SRC-2026-",
-  invoiceNumberFormat: "PREFIX + 3-Digit Counter (e.g. SRC-2026-001)",
+  invoicePrefix: "",
+  invoiceNumberFormat: "Numeric Counter (e.g. 001)",
   defaultGst: 18,
   termsAndConditions: "1. Goods once sold and fitted will not be returned.\n2. All mechanical and service repairs carry a 6-month or 10,000 KM workshop warranty.\n3. Payment is strictly due upon vehicle handover unless an approved credit line is in place.\n4. Disputes subject to Hyderabad judicial jurisdiction only.",
   invoiceFooter: "Thank you for choosing SR CARS. Precision engineering, certified technicians & supreme luxury care.",
@@ -79,7 +79,7 @@ export const initialEmployees = [
 
 export const initialCustomers = [
   {
-    id: "CUST-001",
+    id: "001",
     name: "Vikramaditya Reddy",
     phone: "+91 98765 43210",
     email: "vikram.reddy@hyderabadgroup.com",
@@ -110,7 +110,7 @@ export const initialCustomers = [
     ]
   },
   {
-    id: "CUST-002",
+    id: "002",
     name: "Rajesh Sharma",
     phone: "+91 98480 12345",
     email: "rajesh.sharma@apexlogistics.in",
@@ -131,7 +131,7 @@ export const initialCustomers = [
     ]
   },
   {
-    id: "CUST-003",
+    id: "003",
     name: "Sneha Rao",
     phone: "+91 99890 67890",
     email: "sneha.rao@zenithtech.io",
@@ -152,7 +152,7 @@ export const initialCustomers = [
     ]
   },
   {
-    id: "CUST-004",
+    id: "004",
     name: "Arvind Kumar",
     phone: "+91 94400 98765",
     email: "arvind.kumar@kumbuilders.com",
@@ -183,7 +183,7 @@ export const initialCustomers = [
     ]
   },
   {
-    id: "CUST-005",
+    id: "005",
     name: "Meera Nambiar",
     phone: "+91 91234 56789",
     email: "meera.nambiar@nambiardesign.com",
@@ -207,7 +207,7 @@ export const initialCustomers = [
 
 export const initialServices = [
   {
-    id: "SRV-001",
+    id: "001",
     name: "Car Water Wash",
     description: "High-pressure foam wash, underbody chassis cleaning, tyre dressing and streak-free exterior rinse.",
     category: "Washing & Cleaning",
@@ -217,7 +217,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-002",
+    id: "002",
     name: "Interior Cleaning",
     description: "Deep steam sanitization, upholstery shampooing, dashboard UV conditioning and boot vacuuming.",
     category: "Detailing",
@@ -227,7 +227,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-003",
+    id: "003",
     name: "Exterior Polishing",
     description: "3-stage machine cut, swirl mark removal and high-gloss polymer sealant protection.",
     category: "Detailing",
@@ -237,7 +237,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-004",
+    id: "004",
     name: "Engine Oil Change",
     description: "Complete engine oil draining, filter replacement, sump washer renewal and electronic oil level calibration.",
     category: "Periodic Maintenance",
@@ -247,7 +247,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-005",
+    id: "005",
     name: "General Service",
     description: "Comprehensive 60-point mechanical checkup, fluid top-ups, spark plug clean, brake inspection & road test.",
     category: "Periodic Maintenance",
@@ -257,7 +257,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-006",
+    id: "006",
     name: "AC Service",
     description: "Evaporator coil cleaning, cabin filter replacement, R134a/R1234yf gas leak test and recharge.",
     category: "Electrical & AC",
@@ -267,7 +267,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-007",
+    id: "007",
     name: "Wheel Alignment",
     description: "Computerized 3D 4-wheel laser alignment, toe/camber/caster calibration for optimal tyre longevity.",
     category: "Wheel & Tyre",
@@ -277,7 +277,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-008",
+    id: "008",
     name: "Wheel Balancing",
     description: "High-speed computerized dynamic wheel balancing with precision zinc weights (all 4 wheels).",
     category: "Wheel & Tyre",
@@ -287,7 +287,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-009",
+    id: "009",
     name: "Engine Repair",
     description: "Complete computerized diagnostic scanning, timing belt/chain adjustment, valve clearing & overhaul.",
     category: "Mechanical Repair",
@@ -297,7 +297,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-010",
+    id: "010",
     name: "Denting and Painting",
     description: "High-precision paintless dent removal (PDR), paint booth baking and OEM clear coat matching per panel.",
     category: "Body Shop",
@@ -307,7 +307,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-011",
+    id: "011",
     name: "Ceramic Coating 9H Pro",
     description: "3-layer 9H nano-matrix ceramic protection with 3 years hydrophobic paint warranty.",
     category: "Detailing",
@@ -317,7 +317,7 @@ export const initialServices = [
     status: "Active"
   },
   {
-    id: "SRV-012",
+    id: "012",
     name: "Brake System Overhaul",
     description: "Brake caliper sliding pin greasing, rotor skim machining, bleed & DOT4 hydraulic flush.",
     category: "Mechanical Repair",
@@ -330,7 +330,7 @@ export const initialServices = [
 
 export const initialSpareParts = [
   {
-    id: "PRT-101",
+    id: "101",
     name: "Fully Synthetic Engine Oil 5W-40 (4L)",
     partNumber: "CAS-EDG-5W40-4L",
     brand: "Castrol",
@@ -343,7 +343,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-102",
+    id: "102",
     name: "High Flow Spin-On Oil Filter",
     partNumber: "BOS-OF-8921",
     brand: "Bosch",
@@ -356,7 +356,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-103",
+    id: "103",
     name: "Front Ceramic Brake Pad Set",
     partNumber: "BRM-BP-4412",
     brand: "Brembo",
@@ -369,7 +369,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-104",
+    id: "104",
     name: "Activated Charcoal Cabin Pollen Filter",
     partNumber: "MAN-CF-3301",
     brand: "Mann-Filter",
@@ -382,7 +382,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-105",
+    id: "105",
     name: "Laser Iridium Spark Plug (Pack of 4)",
     partNumber: "NGK-SP-ILZKR",
     brand: "NGK",
@@ -395,7 +395,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-106",
+    id: "106",
     name: "Engine Air Intake Filter Element",
     partNumber: "BOS-AF-5520",
     brand: "Bosch",
@@ -408,7 +408,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-107",
+    id: "107",
     name: "Synthetic DOT 4 Brake Fluid (1L)",
     partNumber: "MOB-BF-DOT4",
     brand: "Mobil 1",
@@ -421,7 +421,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-108",
+    id: "108",
     name: "Aerotwin Performance Wiper Blade Pair 24/18",
     partNumber: "BOS-WB-AERO",
     brand: "Bosch",
@@ -434,7 +434,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-109",
+    id: "109",
     name: "Long-Life OAT Radiator Coolant Premix (5L)",
     partNumber: "MOT-COOL-5L",
     brand: "Motul",
@@ -447,7 +447,7 @@ export const initialSpareParts = [
     gstPercentage: 18
   },
   {
-    id: "PRT-110",
+    id: "110",
     name: "High Carbon Front Brake Disc Rotor (Pair)",
     partNumber: "BRM-DR-7801",
     brand: "Brembo",
@@ -464,13 +464,13 @@ export const initialSpareParts = [
 export const initialInvoices = [
   {
     id: "inv-2026-001",
-    invoiceNumber: "SRC-2026-001",
+    invoiceNumber: "001",
     date: "2026-11-20",
     jobCardNumber: "JC-2026-1041",
     invoiceType: "Tax Invoice",
     
     // Customer Info
-    customerId: "CUST-001",
+    customerId: "001",
     customer: {
       name: "Vikramaditya Reddy",
       phone: "+91 98765 43210",
@@ -492,7 +492,7 @@ export const initialInvoices = [
     services: [
       {
         id: "srv-row-1",
-        serviceId: "SRV-005",
+        serviceId: "005",
         name: "General Service",
         quantity: 1,
         rate: 4800,
@@ -502,7 +502,7 @@ export const initialInvoices = [
       },
       {
         id: "srv-row-2",
-        serviceId: "SRV-007",
+        serviceId: "007",
         name: "Wheel Alignment",
         quantity: 1,
         rate: 1200,
@@ -516,7 +516,7 @@ export const initialInvoices = [
     spareParts: [
       {
         id: "part-row-1",
-        partId: "PRT-101",
+        partId: "101",
         name: "Fully Synthetic Engine Oil 5W-40 (4L)",
         partNumber: "CAS-EDG-5W40-4L",
         quantity: 1,
@@ -527,7 +527,7 @@ export const initialInvoices = [
       },
       {
         id: "part-row-2",
-        partId: "PRT-102",
+        partId: "102",
         name: "High Flow Spin-On Oil Filter",
         partNumber: "BOS-OF-8921",
         quantity: 1,
@@ -562,12 +562,12 @@ export const initialInvoices = [
   },
   {
     id: "inv-2026-002",
-    invoiceNumber: "SRC-2026-002",
+    invoiceNumber: "002",
     date: "2026-11-21",
     jobCardNumber: "JC-2026-1042",
     invoiceType: "Tax Invoice",
     
-    customerId: "CUST-002",
+    customerId: "002",
     customer: {
       name: "Rajesh Sharma",
       phone: "+91 98480 12345",
@@ -587,7 +587,7 @@ export const initialInvoices = [
     services: [
       {
         id: "srv-row-3",
-        serviceId: "SRV-012",
+        serviceId: "012",
         name: "Brake System Overhaul",
         quantity: 1,
         rate: 3200,
@@ -600,7 +600,7 @@ export const initialInvoices = [
     spareParts: [
       {
         id: "part-row-3",
-        partId: "PRT-103",
+        partId: "103",
         name: "Front Ceramic Brake Pad Set",
         partNumber: "BRM-BP-4412",
         quantity: 1,
@@ -611,7 +611,7 @@ export const initialInvoices = [
       },
       {
         id: "part-row-4",
-        partId: "PRT-107",
+        partId: "107",
         name: "Synthetic DOT 4 Brake Fluid (1L)",
         partNumber: "MOB-BF-DOT4",
         quantity: 1,
@@ -644,12 +644,12 @@ export const initialInvoices = [
   },
   {
     id: "inv-2026-003",
-    invoiceNumber: "SRC-2026-003",
+    invoiceNumber: "003",
     date: "2026-11-22",
     jobCardNumber: "JC-2026-1043",
     invoiceType: "Tax Invoice",
     
-    customerId: "CUST-003",
+    customerId: "003",
     customer: {
       name: "Sneha Rao",
       phone: "+91 99890 67890",
@@ -669,7 +669,7 @@ export const initialInvoices = [
     services: [
       {
         id: "srv-row-4",
-        serviceId: "SRV-006",
+        serviceId: "006",
         name: "AC Service",
         quantity: 1,
         rate: 3800,
@@ -679,7 +679,7 @@ export const initialInvoices = [
       },
       {
         id: "srv-row-5",
-        serviceId: "SRV-002",
+        serviceId: "002",
         name: "Interior Cleaning",
         quantity: 1,
         rate: 3500,
@@ -692,7 +692,7 @@ export const initialInvoices = [
     spareParts: [
       {
         id: "part-row-5",
-        partId: "PRT-104",
+        partId: "104",
         name: "Activated Charcoal Cabin Pollen Filter",
         partNumber: "MAN-CF-3301",
         quantity: 1,
@@ -725,12 +725,12 @@ export const initialInvoices = [
   },
   {
     id: "inv-2026-004",
-    invoiceNumber: "SRC-2026-004",
+    invoiceNumber: "004",
     date: "2026-11-23",
     jobCardNumber: "JC-2026-1044",
     invoiceType: "Tax Invoice",
     
-    customerId: "CUST-004",
+    customerId: "004",
     customer: {
       name: "Arvind Kumar",
       phone: "+91 94400 98765",
@@ -750,7 +750,7 @@ export const initialInvoices = [
     services: [
       {
         id: "srv-row-6",
-        serviceId: "SRV-010",
+        serviceId: "010",
         name: "Denting and Painting",
         quantity: 2,
         rate: 8500,
@@ -760,7 +760,7 @@ export const initialInvoices = [
       },
       {
         id: "srv-row-7",
-        serviceId: "SRV-003",
+        serviceId: "003",
         name: "Exterior Polishing",
         quantity: 1,
         rate: 6500,
@@ -794,12 +794,12 @@ export const initialInvoices = [
   },
   {
     id: "inv-2026-005",
-    invoiceNumber: "SRC-2026-005",
+    invoiceNumber: "005",
     date: "2026-11-23",
     jobCardNumber: "JC-2026-1045",
     invoiceType: "Tax Invoice",
     
-    customerId: "CUST-005",
+    customerId: "005",
     customer: {
       name: "Meera Nambiar",
       phone: "+91 91234 56789",
@@ -819,7 +819,7 @@ export const initialInvoices = [
     services: [
       {
         id: "srv-row-8",
-        serviceId: "SRV-001",
+        serviceId: "001",
         name: "Car Water Wash",
         quantity: 1,
         rate: 1200,
@@ -829,7 +829,7 @@ export const initialInvoices = [
       },
       {
         id: "srv-row-9",
-        serviceId: "SRV-007",
+        serviceId: "007",
         name: "Wheel Alignment",
         quantity: 1,
         rate: 1200,
@@ -839,7 +839,7 @@ export const initialInvoices = [
       },
       {
         id: "srv-row-10",
-        serviceId: "SRV-008",
+        serviceId: "008",
         name: "Wheel Balancing",
         quantity: 1,
         rate: 1400,
@@ -852,7 +852,7 @@ export const initialInvoices = [
     spareParts: [
       {
         id: "part-row-6",
-        partId: "PRT-108",
+        partId: "108",
         name: "Aerotwin Performance Wiper Blade Pair 24/18",
         partNumber: "BOS-WB-AERO",
         quantity: 1,

@@ -44,10 +44,19 @@ export default function CustomersPage() {
 
   const [formData, setFormData] = useState(initialForm);
 
+  const getNextCustomerNo = () => {
+    const maxNum = customers.reduce((max, c) => {
+      const match = String(c.id || '').match(/(\d+)$/);
+      const n = match ? parseInt(match[1], 10) : 0;
+      return n > max ? n : max;
+    }, 0);
+    return String(maxNum + 1).padStart(3, '0');
+  };
+
   const openAddModal = () => {
     setEditingCustomer(null);
     setFormData({
-      id: `CUST-${String(customers.length + 1).padStart(3, '0')}`,
+      id: getNextCustomerNo(),
       name: '',
       phone: '',
       email: '',
@@ -57,12 +66,20 @@ export default function CustomersPage() {
     setIsModalOpen(true);
   };
 
+  const normalizePhoneInput = (value) => {
+    const digits = String(value || '').replace(/\D/g, '');
+    if (digits.length > 10 && digits.startsWith('91')) {
+      return digits.slice(-10);
+    }
+    return digits.slice(0, 10);
+  };
+
   const openEditModal = (cust) => {
     setEditingCustomer(cust);
     setFormData({
       id: cust.id,
       name: cust.name,
-      phone: cust.phone,
+      phone: normalizePhoneInput(cust.phone),
       email: cust.email || '',
       address: cust.address || '',
       gstin: cust.gstin || ''
@@ -76,13 +93,15 @@ export default function CustomersPage() {
       alert('Please enter Customer Name and Mobile Number.');
       return;
     }
-    if (formData.phone.trim().length !== 10) {
+    const cleanPhone = formData.phone.replace(/\D/g, '');
+    if (cleanPhone.length !== 10) {
       alert('Please enter a valid 10-digit mobile number.');
       return;
     }
 
     const customerPayload = {
       ...formData,
+      phone: cleanPhone,
       vehicles: editingCustomer?.vehicles || []
     };
 
@@ -234,7 +253,7 @@ export default function CustomersPage() {
                   className="form-input"
                   value={formData.id}
                   onChange={(e) => setFormData({ ...formData, id: e.target.value })}
-                  placeholder="CUST-001"
+                  placeholder="001"
                   required
                 />
               </div>
@@ -258,11 +277,13 @@ export default function CustomersPage() {
                   Mobile Number *
                 </label>
                 <input
-                  type="text"
+                  type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
                   className="form-input"
                   value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 98765 43210"
+                  onChange={(e) => setFormData({ ...formData, phone: normalizePhoneInput(e.target.value) })}
+                  placeholder="9876543210"
                   required
                 />
               </div>
@@ -694,9 +715,6 @@ export default function CustomersPage() {
                           </strong>
                           <span style={{ fontSize: '0.74rem', color: 'var(--gold-600)', fontWeight: 600 }}>
                             {inv.date}
-                          </span>
-                          <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-                            Job Card: {inv.jobCardNumber || 'JC-2026'}
                           </span>
                         </div>
 
